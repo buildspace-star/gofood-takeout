@@ -1,0 +1,39 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: ""
+  dbname: gofood_takeout
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  admin_secret_key: itcast
+  admin_ttl: 7200000
+  admin_token_name: token
+  user_secret_key: itcast
+  user_ttl: 7200000
+  user_token_name: authentication
+
+ali_oss:
+  endpoint: ""
+  access_key_id: ""
+  access_key_secret: ""
+  bucket_name: ""
+
+mail:
+  host: "smtp.qq.com"
+  port: 465
+  username: ""
+  password: ""
+  from_name: "GoFood 外卖"
+  code_ttl: 300
+  rate_limit_seconds: 60

@@ -1,0 +1,1891 @@
+basePath: /
+definitions:
+  model.AddressBookDTO:
+    properties:
+      cityCode:
+        type: string
+      cityName:
+        type: string
+      consignee:
+        type: string
+      detail:
+        type: string
+      districtCode:
+        type: string
+      districtName:
+        type: string
+      label:
+        type: string
+      phone:
+        type: string
+      provinceCode:
+        type: string
+      provinceName:
+        type: string
+      sex:
+        type: string
+    required:
+    - consignee
+    - detail
+    - phone
+    - sex
+    type: object
+  model.CategoryDTO:
+    properties:
+      name:
+        type: string
+      sort:
+        type: integer
+      type:
+        type: integer
+    required:
+    - name
+    - type
+    type: object
+  model.DishDTO:
+    properties:
+      categoryId:
+        type: integer
+      description:
+        type: string
+      flavors:
+        items:
+          $ref: '#/definitions/model.DishFlavorDTO'
+        type: array
+      image:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+    required:
+    - categoryId
+    - name
+    - price
+    type: object
+  model.DishFlavorDTO:
+    properties:
+      name:
+        type: string
+      value:
+        items:
+          type: string
+        type: array
+    type: object
+  model.EmployeeDTO:
+    properties:
+      idNumber:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      sex:
+        type: string
+      username:
+        type: string
+    required:
+    - idNumber
+    - name
+    - phone
+    - sex
+    - username
+    type: object
+  model.EmployeeLoginDTO:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  model.OrderSubmitDTO:
+    properties:
+      addressBookId:
+        type: integer
+      deliveryStatus:
+        type: integer
+      estimatedDeliveryTime:
+        type: string
+      packAmount:
+        type: integer
+      payMethod:
+        type: integer
+      remark:
+        type: string
+      tablewareNumber:
+        type: integer
+      tablewareStatus:
+        type: integer
+    required:
+    - addressBookId
+    type: object
+  model.OrdersCancelDTO:
+    properties:
+      cancelReason:
+        type: string
+      id:
+        type: integer
+    required:
+    - id
+    type: object
+  model.OrdersConfirmDTO:
+    properties:
+      id:
+        type: integer
+    required:
+    - id
+    type: object
+  model.OrdersRejectionDTO:
+    properties:
+      id:
+        type: integer
+      rejectionReason:
+        type: string
+    required:
+    - id
+    - rejectionReason
+    type: object
+  model.PasswordEditDTO:
+    properties:
+      newPassword:
+        type: string
+      oldPassword:
+        type: string
+    required:
+    - newPassword
+    - oldPassword
+    type: object
+  model.SetmealDTO:
+    properties:
+      categoryId:
+        type: integer
+      description:
+        type: string
+      image:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      setmealDishes:
+        items:
+          $ref: '#/definitions/model.SetmealDishDTO'
+        type: array
+    required:
+    - categoryId
+    - name
+    - price
+    type: object
+  model.SetmealDishDTO:
+    properties:
+      copies:
+        type: integer
+      dishId:
+        type: integer
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+  model.ShoppingCartDTO:
+    properties:
+      dishFlavor:
+        type: string
+      dishId:
+        type: integer
+      setmealId:
+        type: integer
+    type: object
+  model.UserLoginDTO:
+    properties:
+      code:
+        type: string
+      email:
+        type: string
+    required:
+    - code
+    - email
+    type: object
+  model.UserSendCodeDTO:
+    properties:
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  response.Result:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    name: API Support
+    url: http://www.swagger.io/support
+  description: GoFood 外卖系统后端接口文档
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: GoFood 外卖 API
+  version: "1.0"
+paths:
+  /admin/category:
+    delete:
+      description: 根据ID删除分类
+      parameters:
+      - description: 分类ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除分类
+      tags:
+      - 分类管理
+    post:
+      consumes:
+      - application/json
+      description: 新增菜品或套餐分类
+      parameters:
+      - description: 分类信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.CategoryDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 新增分类
+      tags:
+      - 分类管理
+    put:
+      consumes:
+      - application/json
+      description: 修改分类信息
+      parameters:
+      - description: 分类ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      - description: 分类信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.CategoryDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改分类
+      tags:
+      - 分类管理
+  /admin/category/list:
+    get:
+      description: 根据类型查询分类列表
+      parameters:
+      - description: 分类类型 1菜品 2套餐
+        in: query
+        name: type
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据类型查询分类
+      tags:
+      - 分类管理
+  /admin/category/page:
+    get:
+      description: 分页查询分类列表
+      parameters:
+      - description: 分类名称
+        in: query
+        name: name
+        type: string
+      - description: 分类类型 1菜品 2套餐
+        in: query
+        name: type
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 分类分页查询
+      tags:
+      - 分类管理
+  /admin/category/status/{status}:
+    post:
+      description: 启用或禁用分类
+      parameters:
+      - description: 状态 1启用 0禁用
+        in: path
+        name: status
+        required: true
+        type: integer
+      - description: 分类ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 启用禁用分类
+      tags:
+      - 分类管理
+  /admin/common/upload:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传文件到服务器本地
+      parameters:
+      - description: 上传文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 文件上传
+      tags:
+      - 通用接口
+  /admin/dish:
+    delete:
+      description: 根据ID删除菜品
+      parameters:
+      - description: 菜品ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除菜品
+      tags:
+      - 菜品管理
+    post:
+      consumes:
+      - application/json
+      description: 新增菜品及口味
+      parameters:
+      - description: 菜品信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.DishDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 新增菜品
+      tags:
+      - 菜品管理
+    put:
+      consumes:
+      - application/json
+      description: 修改菜品及口味信息
+      parameters:
+      - description: 菜品ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      - description: 菜品信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.DishDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改菜品
+      tags:
+      - 菜品管理
+  /admin/dish/{id}:
+    get:
+      description: 根据菜品ID查询菜品详情及口味
+      parameters:
+      - description: 菜品ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据ID查询菜品
+      tags:
+      - 菜品管理
+  /admin/dish/list:
+    get:
+      description: 根据分类ID查询菜品列表及口味
+      parameters:
+      - description: 分类ID
+        in: query
+        name: categoryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据分类ID查询菜品列表
+      tags:
+      - 菜品管理
+  /admin/dish/page:
+    get:
+      description: 分页查询菜品列表
+      parameters:
+      - description: 分类ID
+        in: query
+        name: categoryId
+        type: integer
+      - description: 菜品名称
+        in: query
+        name: name
+        type: string
+      - description: 菜品状态
+        in: query
+        name: status
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 菜品分页查询
+      tags:
+      - 菜品管理
+  /admin/dish/status/{status}:
+    post:
+      description: 启用或禁用菜品
+      parameters:
+      - description: 状态 1启用 0禁用
+        in: path
+        name: status
+        required: true
+        type: integer
+      - description: 菜品ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 启用禁用菜品
+      tags:
+      - 菜品管理
+  /admin/employee:
+    post:
+      consumes:
+      - application/json
+      description: 管理员新增员工账号
+      parameters:
+      - description: 员工信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.EmployeeDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 新增员工
+      tags:
+      - 员工管理
+    put:
+      consumes:
+      - application/json
+      description: 编辑员工信息
+      parameters:
+      - description: 员工ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 员工信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.EmployeeDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 编辑员工
+      tags:
+      - 员工管理
+  /admin/employee/{id}:
+    get:
+      description: 根据员工ID查询员工详情
+      parameters:
+      - description: 员工ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据ID查询员工
+      tags:
+      - 员工管理
+  /admin/employee/editPassword:
+    put:
+      consumes:
+      - application/json
+      description: 修改员工密码
+      parameters:
+      - description: 密码信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.PasswordEditDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改密码
+      tags:
+      - 员工管理
+  /admin/employee/login:
+    post:
+      consumes:
+      - application/json
+      description: 员工账号密码登录
+      parameters:
+      - description: 登录信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.EmployeeLoginDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      summary: 员工登录
+      tags:
+      - 员工管理
+  /admin/employee/logout:
+    post:
+      description: 员工退出登录
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 员工退出
+      tags:
+      - 员工管理
+  /admin/employee/page:
+    get:
+      description: 分页查询员工列表
+      parameters:
+      - description: 员工姓名
+        in: query
+        name: name
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 员工分页查询
+      tags:
+      - 员工管理
+  /admin/employee/status/{status}:
+    post:
+      description: 启用或禁用员工账号
+      parameters:
+      - description: 状态 1启用 0禁用
+        in: path
+        name: status
+        required: true
+        type: integer
+      - description: 员工ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 启用禁用员工
+      tags:
+      - 员工管理
+  /admin/order/cancel:
+    put:
+      consumes:
+      - application/json
+      description: 管理端取消订单
+      parameters:
+      - description: 取消信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.OrdersCancelDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 取消订单
+      tags:
+      - 订单管理
+  /admin/order/complete/{id}:
+    put:
+      description: 商家完成订单
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 完成订单
+      tags:
+      - 订单管理
+  /admin/order/conditionSearch:
+    get:
+      description: 管理端订单条件搜索分页
+      parameters:
+      - description: 订单号
+        in: query
+        name: number
+        type: string
+      - description: 手机号
+        in: query
+        name: phone
+        type: string
+      - description: 开始时间
+        in: query
+        name: beginTime
+        type: string
+      - description: 结束时间
+        in: query
+        name: endTime
+        type: string
+      - description: 订单状态
+        in: query
+        name: status
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 订单条件搜索
+      tags:
+      - 订单管理
+  /admin/order/confirm:
+    put:
+      consumes:
+      - application/json
+      description: 商家接单
+      parameters:
+      - description: 接单信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.OrdersConfirmDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 接单
+      tags:
+      - 订单管理
+  /admin/order/delivery/{id}:
+    put:
+      description: 商家派送订单
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 派送订单
+      tags:
+      - 订单管理
+  /admin/order/details/{id}:
+    get:
+      description: 根据订单ID查询订单详情
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 查询订单详情
+      tags:
+      - 订单管理
+  /admin/order/rejection:
+    put:
+      consumes:
+      - application/json
+      description: 商家拒单
+      parameters:
+      - description: 拒单信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.OrdersRejectionDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 拒单
+      tags:
+      - 订单管理
+  /admin/order/statistics:
+    get:
+      description: 查询待接单、待派送、派送中订单数量
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 各状态订单数量统计
+      tags:
+      - 订单管理
+  /admin/report/export:
+    get:
+      description: 导出Excel格式的运营数据报表
+      parameters:
+      - description: 开始日期
+        in: query
+        name: begin
+        type: string
+      - description: 结束日期
+        in: query
+        name: end
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      security:
+      - ApiKeyAuth: []
+      summary: 导出运营数据报表
+      tags:
+      - 数据报表
+  /admin/report/ordersStatistics:
+    get:
+      description: 按日期范围统计订单数据
+      parameters:
+      - description: 开始日期
+        in: query
+        name: begin
+        required: true
+        type: string
+      - description: 结束日期
+        in: query
+        name: end
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 订单统计
+      tags:
+      - 数据报表
+  /admin/report/top10:
+    get:
+      description: 按日期范围统计销量排名Top10
+      parameters:
+      - description: 开始日期
+        in: query
+        name: begin
+        required: true
+        type: string
+      - description: 结束日期
+        in: query
+        name: end
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 销量排名Top10
+      tags:
+      - 数据报表
+  /admin/report/turnoverStatistics:
+    get:
+      description: 按日期范围统计营业额
+      parameters:
+      - description: 开始日期
+        in: query
+        name: begin
+        required: true
+        type: string
+      - description: 结束日期
+        in: query
+        name: end
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 营业额统计
+      tags:
+      - 数据报表
+  /admin/report/userStatistics:
+    get:
+      description: 按日期范围统计用户数据
+      parameters:
+      - description: 开始日期
+        in: query
+        name: begin
+        required: true
+        type: string
+      - description: 结束日期
+        in: query
+        name: end
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 用户统计
+      tags:
+      - 数据报表
+  /admin/setmeal:
+    delete:
+      description: 根据ID删除套餐
+      parameters:
+      - description: 套餐ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除套餐
+      tags:
+      - 套餐管理
+    post:
+      consumes:
+      - application/json
+      description: 新增套餐及关联菜品
+      parameters:
+      - description: 套餐信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.SetmealDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 新增套餐
+      tags:
+      - 套餐管理
+    put:
+      consumes:
+      - application/json
+      description: 修改套餐及关联菜品信息
+      parameters:
+      - description: 套餐ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      - description: 套餐信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.SetmealDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改套餐
+      tags:
+      - 套餐管理
+  /admin/setmeal/{id}:
+    get:
+      description: 根据套餐ID查询套餐详情及关联菜品
+      parameters:
+      - description: 套餐ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据ID查询套餐
+      tags:
+      - 套餐管理
+  /admin/setmeal/page:
+    get:
+      description: 分页查询套餐列表
+      parameters:
+      - description: 分类ID
+        in: query
+        name: categoryId
+        type: integer
+      - description: 套餐名称
+        in: query
+        name: name
+        type: string
+      - description: 套餐状态
+        in: query
+        name: status
+        type: integer
+      - description: 页码
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 套餐分页查询
+      tags:
+      - 套餐管理
+  /admin/setmeal/status/{status}:
+    post:
+      description: 启用或禁用套餐
+      parameters:
+      - description: 状态 1启用 0禁用
+        in: path
+        name: status
+        required: true
+        type: integer
+      - description: 套餐ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 启用禁用套餐
+      tags:
+      - 套餐管理
+  /admin/shop/{status}:
+    put:
+      description: 设置店铺营业状态 1营业 0打烊
+      parameters:
+      - description: 状态 1营业 0打烊
+        in: path
+        name: status
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 设置店铺营业状态
+      tags:
+      - 店铺管理
+  /admin/shop/status:
+    get:
+      description: 获取店铺营业状态
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 获取店铺营业状态
+      tags:
+      - 店铺管理
+  /admin/workspace/businessData:
+    get:
+      description: 查询今日营业额、有效订单、订单完成率、平均客单价、新增用户
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 今日运营数据
+      tags:
+      - 工作台
+  /admin/workspace/overviewDishes:
+    get:
+      description: 查询已起售和已停售菜品数量
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 菜品概览
+      tags:
+      - 工作台
+  /admin/workspace/overviewOrders:
+    get:
+      description: 查询今日各状态订单数量
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 订单概览
+      tags:
+      - 工作台
+  /admin/workspace/overviewSetmeals:
+    get:
+      description: 查询已起售和已停售套餐数量
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 套餐概览
+      tags:
+      - 工作台
+  /notify/paySuccess:
+    post:
+      consumes:
+      - application/json
+      description: 支付成功回调通知
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: 支付成功回调
+      tags:
+      - 支付通知
+  /user/addressBook:
+    delete:
+      description: 根据ID删除收货地址
+      parameters:
+      - description: 地址ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除地址
+      tags:
+      - C端地址
+    post:
+      consumes:
+      - application/json
+      description: 新增收货地址
+      parameters:
+      - description: 地址信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddressBookDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 新增地址
+      tags:
+      - C端地址
+    put:
+      consumes:
+      - application/json
+      description: 修改收货地址
+      parameters:
+      - description: 地址ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      - description: 地址信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddressBookDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 修改地址
+      tags:
+      - C端地址
+  /user/addressBook/{id}:
+    get:
+      description: 根据地址ID查询地址详情
+      parameters:
+      - description: 地址ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据ID查询地址
+      tags:
+      - C端地址
+  /user/addressBook/default:
+    get:
+      description: 查询当前用户的默认收货地址
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 查询默认地址
+      tags:
+      - C端地址
+    put:
+      consumes:
+      - application/json
+      description: 设置默认收货地址
+      parameters:
+      - description: 地址ID
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 设置默认地址
+      tags:
+      - C端地址
+  /user/addressBook/list:
+    get:
+      description: 查询当前用户的所有地址
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 查询地址列表
+      tags:
+      - C端地址
+  /user/category/list:
+    get:
+      description: C端根据类型查询分类列表
+      parameters:
+      - description: 分类类型 1菜品 2套餐
+        in: query
+        name: type
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 查询分类列表
+      tags:
+      - C端分类
+  /user/dish/list:
+    get:
+      description: C端根据分类ID查询菜品列表
+      parameters:
+      - description: 分类ID
+        in: query
+        name: categoryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据分类ID查询菜品列表
+      tags:
+      - C端菜品
+  /user/order/cancel/{id}:
+    put:
+      description: 用户取消订单
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 取消订单
+      tags:
+      - C端订单
+  /user/order/historyOrders:
+    get:
+      description: 查询当前用户历史订单
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 历史订单
+      tags:
+      - C端订单
+  /user/order/orderDetail/{id}:
+    get:
+      description: 根据订单ID查询订单详情
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 订单详情
+      tags:
+      - C端订单
+  /user/order/payment:
+    put:
+      description: 模拟订单支付
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 订单支付
+      tags:
+      - C端订单
+  /user/order/reminder/{id}:
+    get:
+      description: 用户催单提醒
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 催单
+      tags:
+      - C端订单
+  /user/order/repetition/{id}:
+    post:
+      description: 将订单中的菜品重新加入购物车
+      parameters:
+      - description: 订单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 再来一单
+      tags:
+      - C端订单
+  /user/order/submit:
+    post:
+      consumes:
+      - application/json
+      description: 用户提交订单
+      parameters:
+      - description: 订单信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.OrderSubmitDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 提交订单
+      tags:
+      - C端订单
+  /user/setmeal/dish/{id}:
+    get:
+      description: C端根据套餐ID查询套餐包含的菜品列表
+      parameters:
+      - description: 套餐ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据套餐ID查询包含菜品
+      tags:
+      - C端套餐
+  /user/setmeal/list:
+    get:
+      description: C端根据分类ID查询套餐列表
+      parameters:
+      - description: 分类ID
+        in: query
+        name: categoryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 根据分类ID查询套餐列表
+      tags:
+      - C端套餐
+  /user/shop/status:
+    get:
+      description: C端获取店铺营业状态
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      summary: 获取店铺营业状态
+      tags:
+      - C端店铺
+  /user/shoppingCart/add:
+    post:
+      consumes:
+      - application/json
+      description: 添加菜品或套餐到购物车
+      parameters:
+      - description: 购物车信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.ShoppingCartDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 添加购物车
+      tags:
+      - C端购物车
+  /user/shoppingCart/clean:
+    delete:
+      description: 清空当前用户购物车
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 清空购物车
+      tags:
+      - C端购物车
+  /user/shoppingCart/list:
+    get:
+      description: 查询当前用户购物车列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 查看购物车
+      tags:
+      - C端购物车
+  /user/shoppingCart/sub:
+    post:
+      consumes:
+      - application/json
+      description: 减少购物车中菜品或套餐数量
+      parameters:
+      - description: 购物车信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.ShoppingCartDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      security:
+      - ApiKeyAuth: []
+      summary: 减少购物车商品
+      tags:
+      - C端购物车
+  /user/user/login:
+    post:
+      consumes:
+      - application/json
+      description: 邮箱验证码登录
+      parameters:
+      - description: 登录信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserLoginDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      summary: 用户登录
+      tags:
+      - C端用户
+  /user/user/sendCode:
+    post:
+      consumes:
+      - application/json
+      description: 发送点餐端邮箱登录验证码
+      parameters:
+      - description: 邮箱信息
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/model.UserSendCodeDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Result'
+      summary: 发送邮箱验证码
+      tags:
+      - C端用户
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: token
+    type: apiKey
+swagger: "2.0"
